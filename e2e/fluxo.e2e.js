@@ -12,6 +12,12 @@ async function semViolacoes(page, seletor) {
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target + " " + n.failureSummary).join(" | ")}`)).toEqual([]);
 }
 
+/* A página cabe na largura da tela. No celular, innerWidth cresce junto com o conteúdo, por isso a comparação usa clientWidth */
+async function semRolagemLateral(page) {
+  const [conteudo, tela] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+  expect(conteudo).toBeLessThanOrEqual(tela);
+}
+
 /* Aperta Tab até o alvo receber o foco, com limite de tentativas; falha se não chegar */
 async function tabAte(page, alvo, limite = 40) {
   for (let i = 0; i < limite; i += 1) {
@@ -30,6 +36,7 @@ test("busca, filtra, troca a frequência, exclui com confirmação e salva", asy
   const resumo = page.getByRole("region", { name: "Resumo" });
   await expect(linhasCategorias(page)).toHaveCount(7);
   await semViolacoes(page);
+  await semRolagemLateral(page);
 
   await page.getByRole("searchbox", { name: "Pesquisar categoria" }).fill("educacao");
   await expect(linhasCategorias(page)).toHaveCount(1);
@@ -71,6 +78,7 @@ test("busca, filtra, troca a frequência, exclui com confirmação e salva", asy
   await expect(resumo.getByRole("button", { name: "Descartar alterações" })).toBeDisabled();
   await expect(resumo.getByRole("combobox", { name: "Frequência de Combustível" })).toHaveValue("Semanal");
   await semViolacoes(page);
+  await semRolagemLateral(page);
 });
 
 test("só pelo teclado: foco visível, Esc fecha a confirmação e o foco não se perde ao excluir", async ({ page }) => {

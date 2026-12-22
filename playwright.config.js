@@ -11,8 +11,12 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"]],
   use: { baseURL: `http://localhost:${WEB_PORT}`, trace: "retain-on-failure", reducedMotion: "reduce" },
-  /* Um projeto só: o app não tem tema escuro próprio (sem prefers-color-scheme no CSS nem data-bs-theme) */
-  projects: [{ name: "desktop-chrome", use: { ...devices["Desktop Chrome"], colorScheme: "light" } }],
+  /* Sem projeto escuro: o app não tem tema escuro próprio (sem prefers-color-scheme no CSS nem data-bs-theme) */
+  projects: [
+    { name: "desktop-chrome", use: { ...devices["Desktop Chrome"], colorScheme: "light" } },
+    /* Celular (#45): mesma API nos dois projetos, porque o app só lê /categorias e salva no navegador */
+    { name: "celular", use: { ...devices["Pixel 7"], viewport: { width: 375, height: 812 }, colorScheme: "light" } },
+  ],
   webServer: [
     {
       command: "node src/server.js",
