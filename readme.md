@@ -1,4 +1,4 @@
-> **Projeto de estudo (N1).** Estado conferido em 21/12/2026. Critérios em [docs/MVP.md](docs/MVP.md): 9 de 10 aplicáveis, com evidência de CI. Em 21/12/2026, o critério 9 voltou a Parcial: 2 alertas abertos do Dependabot sem decisão (1 de produção e 1 de desenvolvimento; 1 crítico).
+> **Projeto de estudo (N1).** Estado conferido em 21/12/2026. Critérios em [docs/MVP.md](docs/MVP.md): 9 de 10 aplicáveis atendidos, com evidência de CI. Em 21/12/2026, o critério 9 voltou a Parcial: 2 alertas abertos do Dependabot sem decisão (1 de produção e 1 de desenvolvimento; 1 crítico).
 
 ## Estado e próximos passos (ciclo de 15/11/2026)
 
