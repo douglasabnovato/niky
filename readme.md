@@ -62,7 +62,7 @@ npm run build             # gera build/
 
 # 3) Fluxo no navegador com axe, na raiz (sobe a API e o front sozinho, nas portas 4317 e 4318)
 npx playwright install chromium
-npm run test:e2e          # 3 testes no tema claro (o app não tem tema escuro próprio)
+npm run test:e2e          # 6 testes no tema claro (o app não tem tema escuro próprio)
 ```
 
 O front busca `GET {VITE_API_URL}/categorias`; sem a variável, usa `http://localhost:3333`.
