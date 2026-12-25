@@ -47,7 +47,7 @@ O teste deve ser realizado com React e Node, mas o objetivo é analisar o seu en
 
 ### ▶️ Como executar
 
-Pré-requisito: Node.js 20 ou superior. São duas partes: a API (`api/`) e o front-end (raiz).
+Pré-requisito: Node.js 20 ou superior. São duas partes: a API (`api/`) e o front-end (raiz). Abra um terminal para cada uma, os dois na raiz do projeto. O `npm start` ocupa o terminal: para rodar os outros comandos da mesma parte, pare com Ctrl+C.
 
 ```bash
 # 1) API: mock de categorias (item 7) e CRUD da academia (itens 3 e 4)
@@ -55,12 +55,12 @@ cd api
 npm install
 npm start                 # http://localhost:3333  ·  npm test (8 testes)
 
-# 2) Front-end (itens 6, 8, 9 e 10), em outro terminal
-cd ..
+# 2) Front-end (itens 6, 8, 9 e 10), em outro terminal, na raiz
 npm install
 npm start                 # http://localhost:3000  ·  npm test (16 testes)
+npm run build             # gera build/
 
-# 3) Fluxo no navegador com axe (sobe a API e o front sozinho, nas portas 4317 e 4318)
+# 3) Fluxo no navegador com axe, na raiz (sobe a API e o front sozinho, nas portas 4317 e 4318)
 npx playwright install chromium
 npm run test:e2e          # 3 testes no tema claro (o app não tem tema escuro próprio)
 ```
