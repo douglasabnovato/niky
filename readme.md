@@ -47,18 +47,18 @@ O teste deve ser realizado com React e Node, mas o objetivo é analisar o seu en
 
 ### ▶️ Como executar
 
-Pré-requisito: Node.js 20 ou superior. São duas partes: a API (`api/`) e o front-end (raiz).
+Pré-requisito: Node.js 22.22.2 ou superior (os testes da raiz usam o jsdom 31). São duas partes: a API (`api/`) e o front-end (raiz).
 
 ```bash
 # 1) API: mock de categorias (item 7) e CRUD da academia (itens 3 e 4)
 cd api
 npm install
-npm start                 # http://localhost:3333  ·  npm test (8 testes)
+npm start                 # http://localhost:3333  ·  npm test
 
 # 2) Front-end (itens 6, 8, 9 e 10), em outro terminal
 cd ..
 npm install
-npm start                 # http://localhost:3000  ·  npm test (16 testes)
+npm start                 # http://localhost:3000  ·  npm test
 
 # 3) Fluxo no navegador com axe (sobe a API e o front sozinho, nas portas 4317 e 4318)
 npx playwright install chromium
@@ -66,6 +66,8 @@ npm run test:e2e          # 3 testes no tema claro (o app não tem tema escuro p
 ```
 
 O front busca `GET {VITE_API_URL}/categorias`; sem a variável, usa `http://localhost:3333`.
+
+As rotas da academia (alunos, instrutores, turmas) não têm login. Para publicar a API, use `API_ACADEMIA=desligada`: ficam só `/categorias` e `/health`.
 
 ### ☁️ Publicação gratuita
 

@@ -4,7 +4,7 @@
 import React from "react";
 import { render, screen, fireEvent, within, waitFor } from "@testing-library/react";
 import App, { DELETE_QUESTION, MONTHLY_ERROR } from "./index";
-import { totalizar } from "../../utils/format";
+import { totalizar, totalizarPorPeriodo } from "../../utils/format";
 import { fetchCategorias } from "../../services/categorias";
 
 const CATEGORIAS = [
@@ -38,7 +38,8 @@ describe("App", () => {
     expect(salvar).toBeEnabled();
     fireEvent.click(salvar);
 
-    expect(within(resumo).getByRole("status")).toHaveTextContent("Alterações salvas.");
+    expect(within(resumo).getByRole("status")).toHaveTextContent("Alterações salvas só nesta página.");
+    expect(document.activeElement).toHaveAttribute("id", "mensagem-resumo");
     expect(within(resumo).getByRole("combobox", { name: "Frequência de Combustível" })).toHaveValue("Semanal");
     expect(within(resumo).getByRole("combobox", { name: "Frequência de Alimentação" })).toHaveValue("Diária");
     expect(salvar).toBeDisabled();
@@ -141,11 +142,11 @@ describe("App", () => {
     render(<App />);
     const categorias = await screen.findByRole("region", { name: "Categorias" });
     const total = () => within(categorias).getByRole("rowheader", { name: /Total/ }).closest("tr");
-    expect(total()).toHaveTextContent("Total (2 categorias)");
+    expect(total()).toHaveTextContent("Total por mês (2 categorias)");
     expect(total()).toHaveTextContent("R$ 67.200,00");
     expect(total()).toHaveTextContent("105");
     fireEvent.change(screen.getByRole("searchbox", { name: "Pesquisar categoria" }), { target: { value: "alimenta" } });
-    expect(total()).toHaveTextContent("Total (1 categoria)");
+    expect(total()).toHaveTextContent("Total por mês (1 categoria)");
     expect(total()).toHaveTextContent("R$ 63.700,00");
   });
 
@@ -172,10 +173,21 @@ describe("totalizar e cliente da API", () => {
     expect(totalizar([])).toEqual({ valorTotal: 0, beneficiarios: 0 });
   });
 
+  test("separa o total do mês do total do ano", () => {
+    const anual = { recorrencia: "Anual", valorTotal: 42000, beneficiarios: 35 };
+    expect(totalizarPorPeriodo([anual, ...CATEGORIAS])).toEqual([
+      { periodo: "mês", quantidade: 2, valorTotal: 67200, beneficiarios: 105 },
+      { periodo: "ano", quantidade: 1, valorTotal: 42000, beneficiarios: 35 },
+    ]);
+    expect(totalizarPorPeriodo([])).toEqual([]);
+  });
+
   test("erro HTTP e resposta que não é lista viram mensagem clara", async () => {
     mockFetch(Promise.resolve({ ok: false, status: 500 }));
     await expect(fetchCategorias()).rejects.toThrow("A API respondeu com erro 500.");
     mockFetch(Promise.resolve({ ok: true, json: () => Promise.resolve({}) }));
+    await expect(fetchCategorias()).rejects.toThrow("Resposta inesperada da API.");
+    mockFetch(Promise.resolve({ ok: true, json: () => Promise.reject(new SyntaxError("Unexpected token '<'")) }));
     await expect(fetchCategorias()).rejects.toThrow("Resposta inesperada da API.");
   });
 });

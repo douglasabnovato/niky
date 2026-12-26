@@ -41,7 +41,7 @@ test("busca, filtra, troca a frequência, exclui com confirmação e salva", asy
   await page.getByRole("searchbox", { name: "Pesquisar categoria" }).fill("educacao");
   await expect(linhasCategorias(page)).toHaveCount(1);
   await expect(linhasCategorias(page).first()).toContainText("Educação");
-  await expect(categorias.locator("tfoot")).toContainText("Total (1 categoria)");
+  await expect(categorias.locator("tfoot")).toContainText("Total por ano (1 categoria)");
   await expect(categorias.locator("tfoot")).toContainText("R$ 42.000,00");
 
   await page.getByRole("searchbox", { name: "Pesquisar categoria" }).fill("inexistente");
@@ -73,7 +73,7 @@ test("busca, filtra, troca a frequência, exclui com confirmação e salva", asy
   await semViolacoes(page);
 
   await salvar.click();
-  await expect(resumo.getByRole("status")).toHaveText("Alterações salvas.");
+  await expect(resumo.getByRole("status")).toHaveText("Alterações salvas só nesta página. Ao recarregar, elas se perdem.");
   await expect(salvar).toBeDisabled();
   await expect(resumo.getByRole("button", { name: "Descartar alterações" })).toBeDisabled();
   await expect(resumo.getByRole("combobox", { name: "Frequência de Combustível" })).toHaveValue("Semanal");

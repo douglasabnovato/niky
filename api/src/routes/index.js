@@ -13,11 +13,12 @@ function idParam(value) {
     return id
 }
 
-/* Cria o roteador com os serviços injetados. */
-function createRouter({ alunos, turmas, cadastros }) {
+/* Cria o roteador com os serviços injetados. `academia: false` deixa só /categorias, que não tem dado pessoal. */
+function createRouter({ alunos, turmas, cadastros, academia = true }) {
     const r = express.Router()
 
     r.get('/categorias', (req, res) => res.json(categorias))
+    if (!academia) return r
 
     r.get('/atividades', (req, res) => res.json(cadastros.atividades()))
     r.post('/atividades', (req, res) => res.status(201).json(cadastros.createAtividade(parse(schemas.atividade, req.body))))
@@ -26,9 +27,7 @@ function createRouter({ alunos, turmas, cadastros }) {
     r.post('/instrutores', (req, res) => res.status(201).json(cadastros.createInstrutor(parse(schemas.instrutor, req.body))))
 
     r.get('/alunos', (req, res) => {
-        const limit = Math.min(Number(req.query.limit) || 50, 100)
-        const offset = Math.max(Number(req.query.offset) || 0, 0)
-        res.json(alunos.list({ limit, offset }))
+        res.json(alunos.list(parse(schemas.paginacao, req.query)))
     })
     r.get('/alunos/:id', (req, res) => res.json(alunos.get(idParam(req.params.id))))
     r.post('/alunos', (req, res) => res.status(201).json(alunos.create(parse(schemas.aluno, req.body))))

@@ -34,7 +34,7 @@ npm ci && npm start                    # http://localhost:3000
 
 ### 3.2 Esperar a `main`
 
-O `render.yaml` publica a branch `main`. Mesclar antes o PR #30 (sprint → `main`).
+O `render.yaml` publica a branch `main`. O que está só na sprint não vai ao ar.
 
 ### 3.3 Criar o Blueprint
 
