@@ -17,7 +17,7 @@ flowchart LR
 
 | Contêiner | Pasta | Tecnologia | Hospedagem gratuita |
 |---|---|---|---|
-| Front-end | `/` (raiz) | React 18, Vite 8, Bootstrap 5, react-bootstrap | GitHub Pages ou Vercel |
+| Front-end | `/` (raiz) | React 18, Vite 8, Bootstrap 5, react-bootstrap | Render (site estático) |
 | API | `api/` | Node 20, Express 5, better-sqlite3, zod | Render (free) ou alwaysdata |
 | Função | `lambda/sqs-logger/` | Node 20 (ESM) | AWS Lambda + SQS (nível gratuito) |
 
@@ -37,7 +37,7 @@ flowchart TB
 niky/
 ├── src/                         front-end
 │   ├── components/App/          tela (itens 6, 8, 9, 10) + testes
-│   ├── components/ConfirmDialog.js
+│   ├── components/ConfirmDialog.jsx
 │   ├── services/categorias.js   cliente de GET /categorias
 │   ├── utils/format.js          moeda pt-BR
 │   └── Icons/

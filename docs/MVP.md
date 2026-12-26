@@ -45,6 +45,7 @@ Teste Playwright do fluxo com axe (tema claro; o app não tem tema escuro própr
 
 ## Histórico
 
+- **25/12/2026, 21h40:** correções compatíveis nos 2 `package-lock.json` e cartão de compartilhamento, só na branch de trabalho. Os 2 alertas abertos só fecham quando isso chegar à `main`; até lá, o critério 9 segue Parcial.
 - 21/12/2026: 2 alertas abertos do Dependabot sem decisão (1 de produção e 1 de desenvolvimento; 1 crítico). Critério 9: Atende → Parcial. Resumo: 10 → 9 de 10; Finalizado: sim → não.
 - **16/11/2026:** o responsável ligou os alertas do Dependabot; o critério 9 passou de "Parcial" (API 403, #33) a "Atende", com 0 alertas abertos e 0 no audit de produção. Resumo: 9 → 10 de 10.
 - **10/11/2026:** o critério 10 passou a "Atende" com o ruleset `principal-protegida` (#22).
