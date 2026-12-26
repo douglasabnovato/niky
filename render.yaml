@@ -2,7 +2,7 @@
 # - niky-api: API Express + SQLite (pasta api/), dorme sem acesso e tem disco temporário;
 # - niky: front-end Vite como site estático, apontando para a API por VITE_API_URL.
 # Em 16/11/2026, niky-api.onrender.com responde com outro servidor (gunicorn): o Render deve dar outro endereço à API.
-# Nesse caso, ajuste VITE_API_URL no painel e faça um novo deploy do front (docs/DEPLOY.md, passo 3.5).
+# Por isso VITE_API_URL não tem valor aqui: preencha no painel com o endereço dado (docs/DEPLOY.md, passo 3.5).
 services:
   - type: web
     name: niky-api
@@ -17,6 +17,9 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
+      # As rotas da academia não têm login e guardam dados pessoais: no ar, só /categorias e /health
+      - key: API_ACADEMIA
+        value: desligada
   - type: web
     name: niky
     runtime: static
@@ -27,5 +30,6 @@ services:
       - key: NODE_VERSION
         value: "22"
       - key: VITE_API_URL
-        value: https://niky-api.onrender.com
+        # O Render pergunta o valor: cole o endereço que ele deu à niky-api
+        sync: false
 # fim de render.yaml

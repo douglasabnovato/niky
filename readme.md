@@ -67,7 +67,7 @@ npm run test:e2e          # 3 testes no tema claro (o app não tem tema escuro p
 
 O front busca `GET {VITE_API_URL}/categorias`; sem a variável, usa `http://localhost:3333`.
 
-As rotas da academia (alunos, instrutores, turmas) não têm login. Para publicar a API, use `API_ACADEMIA=desligada`: ficam só `/categorias` e `/health`.
+As rotas da academia (alunos, instrutores, turmas) não têm login. Para publicar a API, use `API_ACADEMIA=desligada`: ficam só `/categorias` e `/health`. O `render.yaml` já faz isso.
 
 ### ☁️ Publicação gratuita
 
