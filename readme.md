@@ -4,9 +4,11 @@
 	Niky 🚀
 </h4>
 
-<p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="niky" title="#niky" src="./.github/design.jpg">
-</p>    
+<p align="center">
+  <img alt="Tela no computador: a tabela de categorias com frequência, valores e beneficiários, os totais por mês e por ano e o resumo por área" src="./docs/imagens/tela-computador-2026-12-26.png" width="620">
+  <img alt="A tabela de categorias no celular, que rola para o lado, com o campo de busca em cima" src="./docs/imagens/tela-celular-2026-12-26.png" width="190">
+</p>
+<p align="center"><sub>Capturas de 26/12/2026, da versão deste README rodando no computador, em 1366 px e 375 px, com os dados de exemplo da API do projeto.</sub></p>
 
 ## Estado
 
