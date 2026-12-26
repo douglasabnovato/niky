@@ -82,7 +82,7 @@ As rotas da academia (alunos, instrutores, turmas) não têm login. Para publica
 
 - [reactjs](https://reactjs.org/)
 - [bootstrap](https://icons.getbootstrap.com/)
-- [react-bootstrap](https://react-bootstrap.github.io/components/table/)
+- [react-bootstrap](https://react-bootstrap.github.io/docs/components/table)
 - [material design](https://getmdl.io/customize/index.html)
 - [CRUD Operations](https://www.youtube.com/watch?v=QVokz2OrEy8)
 - [modelos-de-dados](https://www.infonova.com.br/gestao-de-ti/o-que-sao-modelos-de-dados/)
