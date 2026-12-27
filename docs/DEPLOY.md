@@ -46,7 +46,12 @@ O `render.yaml` publica a branch `main`. O que está só na sprint não vai ao a
 4. **Blueprint Name:** `niky`. **Branch:** `main`.
 5. Conferir os dois serviços: `niky-categorias-api` (Web Service, Free) e `niky` (Static Site). Clicar em **Apply**.
 
-Se o painel já tiver um serviço antigo `niky` (o site de 2025), o Render pede para ligar o Blueprint a ele ou criar outro. Ligar ao existente mantém o endereço `niky.onrender.com`.
+Se o painel já tiver um serviço antigo `niky` (o site de 2025), ligue o Blueprint a ele. Isso mantém o endereço `niky.onrender.com` e não gasta outra vaga. A documentação do Render não deixa claro se o painel pergunta ou liga sozinho.
+
+6. Serviço `niky` → **Manual Deploy** → **Deploy latest commit**. O serviço antigo não publicou os merges de novembro de 2026; não conte com a publicação automática nesta primeira vez.
+7. Conferir a versão nova: `curl -s https://niky.onrender.com | grep -o 'lang="pt-BR"'` deve mostrar `lang="pt-BR"`. Na versão antiga, o título era "Nikey".
+
+Se o Render criar outro serviço, com nome parecido com `niky-xxxx`, ele funciona: a API aceita qualquer origem. O antigo continua no ar com a versão de 2025, e apagá-lo é decisão do responsável.
 
 ### 3.4 Conferir a API
 

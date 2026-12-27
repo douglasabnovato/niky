@@ -24,6 +24,8 @@ services:
     name: niky
     runtime: static
     branch: main
+    # Escrito aqui porque o Render mantém o valor antigo num serviço que já existe
+    autoDeployTrigger: commit
     buildCommand: npm ci && npm run build
     staticPublishPath: ./build
     envVars:
