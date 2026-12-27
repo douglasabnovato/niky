@@ -51,7 +51,7 @@ Se o painel já tiver um serviço antigo `niky` (o site de 2025), ligue o Bluepr
 6. Serviço `niky` → **Manual Deploy** → **Deploy latest commit**. O serviço antigo não publicou os merges de novembro de 2026; não conte com a publicação automática nesta primeira vez.
 7. Conferir a versão nova: `curl -s https://niky.onrender.com | grep -o 'lang="pt-BR"'` deve mostrar `lang="pt-BR"`. Na versão antiga, o título era "Nikey".
 
-Se o Render criar outro serviço, com nome parecido com `niky-xxxx`, ele funciona: a API aceita qualquer origem. O antigo continua no ar com a versão de 2025, e apagá-lo é decisão do responsável.
+Se o Render criar outro serviço, com nome parecido com `niky-xxxx`, ele funciona: a API aceita qualquer origem. Nesse caso, faça o passo 7 com o endereço novo; o antigo mostra o site de 2025. O antigo continua no ar com a versão de 2025, e apagá-lo é decisão do responsável.
 
 ### 3.4 Conferir a API
 
