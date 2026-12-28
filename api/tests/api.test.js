@@ -126,4 +126,48 @@ test('JSON inválido e corpo ausente respondem 400 em JSON', async () => {
     assert.equal(semCorpo.status, 400)
     assert.match(semCorpo.body.error, /nome/)
 })
+
+test('alterar outro campo da turma mantém o monitor; null o retira', async () => {
+    const { turmaId } = await seedTurma(5)
+    const aluno = await createAluno('M9')
+    await request(app).post(`/turmas/${turmaId}/matriculas`).send({ aluno_id: aluno })
+    await request(app).patch(`/turmas/${turmaId}`).send({ monitor_aluno_id: aluno })
+    const maior = await request(app).patch(`/turmas/${turmaId}`).send({ capacidade_maxima: 10 })
+    assert.equal(maior.status, 200)
+    assert.equal(maior.body.capacidade_maxima, 10)
+    assert.equal(maior.body.monitor_aluno_id, aluno)
+    assert.equal((await request(app).patch(`/turmas/${turmaId}`).send({ monitor_aluno_id: null })).body.monitor_aluno_id, null)
+})
+
+test('erros em português: campo ausente, data impossível, nascimento no futuro, limite, corpo grande e charset', async () => {
+    const aluno = {
+        codigo_matricula: 'E1', data_matricula: '2026-09-27', nome: 'Eva', endereco: 'Rua A, 10',
+        telefone: '32988887777', data_nascimento: '2000-01-01', altura_m: 1.7, peso_kg: 70
+    }
+    const casos = [
+        [400, await request(app).post('/atividades')],
+        [400, await request(app).post('/alunos').send({ ...aluno, data_nascimento: '2000-02-31' })],
+        [400, await request(app).post('/alunos').send({ ...aluno, data_nascimento: '2999-01-01' })],
+        [400, await request(app).post('/alunos').send({ ...aluno, altura_m: '1,70' })],
+        [400, await request(app).get('/alunos?limit=-1')],
+        [400, await request(app).get('/alunos?limit=1.5')],
+        [400, await request(app).get('/alunos?limit=101')],
+        [413, await request(app).post('/alunos').send({ nome: 'a'.repeat(21000) })],
+        [415, await request(app).post('/alunos').set('Content-Type', 'application/json; charset=x-nada').send('{}')]
+    ]
+    casos.forEach(([status, r], i) => {
+        assert.equal(r.status, status, `caso ${i}: ${JSON.stringify(r.body)}`)
+        assert.doesNotMatch(r.body.error, /\b(Invalid|expected|received|Too|unsupported|request entity)\b/, `caso ${i}`)
+    })
+    assert.equal((await request(app).get('/alunos')).status, 200)
+})
+
+test('com a academia desligada, só /categorias e /health respondem', async () => {
+    const publica = createApp(openDatabase(':memory:'), { academia: false })
+    assert.equal((await request(publica).get('/categorias')).status, 200)
+    assert.equal((await request(publica).get('/health')).status, 200)
+    for (const rota of ['/alunos', '/instrutores', '/turmas', '/atividades']) {
+        assert.equal((await request(publica).get(rota)).status, 404, rota)
+    }
+})
 /* fim de api.test.js */

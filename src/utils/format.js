@@ -14,4 +14,15 @@ export function totalizar(categorias) {
     { valorTotal: 0, beneficiarios: 0 },
   );
 }
+
+/*
+ * Totais separados por período: o valor total das categorias anuais é do ano; o das outras já é do mês
+ * (valor × beneficiários × ocorrências no mês, RN04). Somar os dois não dá nem o mês nem o ano.
+ */
+export function totalizarPorPeriodo(categorias) {
+  const anual = (c) => c.recorrencia === "Anual";
+  return [["mês", categorias.filter((c) => !anual(c))], ["ano", categorias.filter(anual)]]
+    .filter(([, lista]) => lista.length > 0)
+    .map(([periodo, lista]) => ({ periodo, quantidade: lista.length, ...totalizar(lista) }));
+}
 /* fim de format.js */

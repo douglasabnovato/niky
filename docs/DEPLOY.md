@@ -34,7 +34,7 @@ npm ci && npm start                    # http://localhost:3000
 
 ### 3.2 Esperar a `main`
 
-O `render.yaml` publica a branch `main`. Mesclar antes o PR #30 (sprint → `main`).
+O `render.yaml` publica a branch `main`. O que está só na sprint não vai ao ar.
 
 ### 3.3 Criar o Blueprint
 
@@ -54,7 +54,7 @@ Se o painel já tiver um serviço antigo `niky` (o site de 2025), o Render pede 
 
 ### 3.5 Ligar o front à API
 
-1. Se o endereço da API **não** for `https://niky-api.onrender.com`: serviço `niky` → **Environment** → `VITE_API_URL` → **Edit** → colar o endereço da API, sem barra no fim → **Save changes**.
+1. O `render.yaml` não traz o endereço da API (o `niky-api.onrender.com` é de outra pessoa). Se ele ficou em branco ou errado: serviço `niky` → **Environment** → `VITE_API_URL` → **Edit** → colar o endereço da API, sem barra no fim → **Save changes**.
 2. Serviço `niky` → **Manual Deploy** → **Deploy latest commit** (a variável só entra no build).
 3. Opcional: o agente atualiza o `render.yaml` com o endereço real num PR, para o Blueprint não voltar ao valor antigo.
 

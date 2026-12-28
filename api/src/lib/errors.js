@@ -21,7 +21,7 @@ function parse(schema, data) {
 
 /* Converte violações do SQLite em 409/422 com mensagem legível. */
 function fromSqlite(error) {
-    if (error.code === 'SQLITE_CONSTRAINT_UNIQUE') return new HttpError(409, 'Registro duplicado: ' + error.message.split(': ').pop())
+    if (error.code === 'SQLITE_CONSTRAINT_UNIQUE') return new HttpError(409, 'Já existe um cadastro com este valor: ' + error.message.split('.').pop() + '.')
     if (error.code === 'SQLITE_CONSTRAINT_FOREIGNKEY') return new HttpError(422, 'Referência inexistente ou registro em uso.')
     if (error.code === 'SQLITE_CONSTRAINT_CHECK') return new HttpError(422, 'Valor fora das regras do cadastro.')
     return error

@@ -14,7 +14,14 @@ export async function fetchCategorias({ signal } = {}) {
     throw new Error("Não foi possível conectar à API de categorias.");
   }
   if (!response.ok) throw new Error(`A API respondeu com erro ${response.status}.`);
-  const data = await response.json();
+  let data;
+  try {
+    data = await response.json();
+  } catch (error) {
+    /* 200 com uma página no lugar do JSON (endereço errado ou aviso do provedor) */
+    if (error.name === "AbortError") throw error;
+    throw new Error("Resposta inesperada da API.");
+  }
   if (!Array.isArray(data)) throw new Error("Resposta inesperada da API.");
   return data;
 }

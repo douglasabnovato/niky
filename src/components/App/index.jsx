@@ -11,7 +11,7 @@ import Search from "../../Icons/Search";
 import Trash from "../../Icons/Trash";
 import ConfirmDialog from "../ConfirmDialog";
 import { fetchCategorias } from "../../services/categorias";
-import { formatBRL, totalizar } from "../../utils/format";
+import { formatBRL, totalizarPorPeriodo } from "../../utils/format";
 
 export const FREQUENCIAS = ["Diária", "Semanal", "Quinzenal", "Mensal", "Anual"];
 export const DELETE_QUESTION = "Deseja excluir essa categoria?";
@@ -36,6 +36,7 @@ function App() {
   const [attempt, setAttempt] = useState(0);
   const mensagemRef = useRef(null);
   const focarMensagem = useRef(false);
+  const focarAoSalvar = useRef(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -102,15 +103,24 @@ function App() {
     mensagemRef.current?.focus();
   };
 
-  /* Salva as alterações do resumo (estado local; a API do item 7 é somente leitura). */
+  /* Depois de salvar ou descartar, o botão usado fica desligado: o foco também vai para a mensagem. */
+  useEffect(() => {
+    if (!focarAoSalvar.current) return;
+    focarAoSalvar.current = false;
+    mensagemRef.current?.focus();
+  }, [message]);
+
+  /* Guarda as alterações do resumo nesta página (a API do item 7 é somente leitura; gravar é a #28). */
   const save = () => {
     setSaved(resumo);
-    setMessage({ variant: "success", text: "Alterações salvas." });
+    focarAoSalvar.current = true;
+    setMessage({ variant: "success", text: "Alterações salvas só nesta página. Ao recarregar, elas se perdem." });
   };
 
   /* Descarta as alterações não salvas. */
   const discard = () => {
     setResumo(saved);
+    focarAoSalvar.current = true;
     setMessage({ variant: "secondary", text: "Alterações descartadas." });
   };
 
@@ -192,11 +202,13 @@ function App() {
                   </tbody>
                   {visiveis.length > 0 && (
                     <tfoot>
-                      <tr className="fw-semibold">
-                        <th scope="row" colSpan="3">Total ({visiveis.length} {visiveis.length === 1 ? "categoria" : "categorias"})</th>
-                        <td className="text-end">{formatBRL(totalizar(visiveis).valorTotal)}</td>
-                        <td className="text-end">{totalizar(visiveis).beneficiarios}</td>
-                      </tr>
+                      {totalizarPorPeriodo(visiveis).map((t) => (
+                        <tr key={t.periodo} className="fw-semibold">
+                          <th scope="row" colSpan="3">Total por {t.periodo} ({t.quantidade} {t.quantidade === 1 ? "categoria" : "categorias"})</th>
+                          <td className="text-end">{formatBRL(t.valorTotal)}</td>
+                          <td className="text-end">{t.beneficiarios}</td>
+                        </tr>
+                      ))}
                     </tfoot>
                   )}
                 </table>
@@ -250,6 +262,11 @@ function App() {
                         </td>
                       </tr>
                     ))}
+                    {resumo.length === 0 && (
+                      <tr>
+                        <td colSpan="3" className="text-center text-body-secondary">Nenhuma área no resumo.</td>
+                      </tr>
+                    )}
                   </tbody>
                 </table>
               </div>
