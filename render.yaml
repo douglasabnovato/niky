@@ -1,11 +1,11 @@
 # Blueprint do Render com dois serviços gratuitos:
-# - niky-api: API Express + SQLite (pasta api/), dorme sem acesso e tem disco temporário;
+# - niky-categorias-api: API Express + SQLite (pasta api/), dorme sem acesso e tem disco temporário;
 # - niky: front-end Vite como site estático, apontando para a API por VITE_API_URL.
-# Em 16/11/2026, niky-api.onrender.com responde com outro servidor (gunicorn): o Render deve dar outro endereço à API.
-# Por isso VITE_API_URL não tem valor aqui: preencha no painel com o endereço dado (docs/DEPLOY.md, passo 3.5).
+# niky-api.onrender.com é de outra pessoa; niky-categorias-api estava livre em 27/12/2026 (x-render-routing: no-server).
+# Se o Render der outro endereço à API, corrija VITE_API_URL (docs/DEPLOY.md, passo 3.5).
 services:
   - type: web
-    name: niky-api
+    name: niky-categorias-api
     runtime: node
     plan: free
     branch: main
@@ -24,12 +24,13 @@ services:
     name: niky
     runtime: static
     branch: main
+    # Escrito aqui porque o Render mantém o valor antigo num serviço que já existe
+    autoDeployTrigger: commit
     buildCommand: npm ci && npm run build
     staticPublishPath: ./build
     envVars:
       - key: NODE_VERSION
         value: "22"
       - key: VITE_API_URL
-        # O Render pergunta o valor: cole o endereço que ele deu à niky-api
-        sync: false
+        value: https://niky-categorias-api.onrender.com
 # fim de render.yaml
