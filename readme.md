@@ -82,12 +82,12 @@ As rotas da academia (alunos, instrutores, turmas) não têm login. Para publica
 
 ### 💡 Referências
 
-- [reactjs](https://reactjs.org/)
+- [reactjs](https://react.dev/)
 - [bootstrap](https://icons.getbootstrap.com/)
 - [react-bootstrap](https://react-bootstrap.github.io/docs/components/table)
-- [material design](https://getmdl.io/customize/index.html)
+- material design: Material Design Lite, em getmdl.io (o site saiu do ar)
 - [CRUD Operations](https://www.youtube.com/watch?v=QVokz2OrEy8)
-- [modelos-de-dados](https://www.infonova.com.br/gestao-de-ti/o-que-sao-modelos-de-dados/)
+- modelos-de-dados: artigo da Infonova (saiu do ar)
 - [modelagem-bd](https://www.devmedia.com.br/mer-e-der-modelagem-de-bancos-de-dados/14332)
 - [mer-e-der](https://www.alura.com.br/artigos/mer-e-der-funcoes)
 
